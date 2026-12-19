@@ -1,0 +1,134 @@
+
+.checkout-header {
+    background: #e9dfc9;
+    padding: 50px 8%;
+}
+
+.checkout-header h1 {
+    color: #254b35;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.checkout-header p {
+    color: #705b42;
+}
+
+.checkout-section {
+    padding: 50px 8%;
+}
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.checkout-form-card,
+.checkout-summary {
+    background: white;
+    border: 1px solid #e9e2d6;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.checkout-form-card h2,
+.checkout-summary h2 {
+    color: #254b35;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 9px;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d8d0c3;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: 2px solid #719078;
+    border-color: transparent;
+}
+
+.checkout-product {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee8dd;
+    font-size: 14px;
+}
+
+.booking-info {
+    background: #f7f5ef;
+    padding: 18px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.booking-info p {
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.booking-info p:last-child {
+    margin-bottom: 0;
+}
+
+.checkout-total {
+    padding-top: 20px;
+    margin-top: 20px;
+    border-top: 1px solid #ddd4c5;
+}
+
+.checkout-total h2 {
+    color: #285a39;
+    margin-top: 12px;
+}
+
+.btn-checkout {
+    width: 100%;
+    background: #285a39;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.btn-checkout:hover {
+    background: #183d27;
+}
+
+@media (max-width: 768px) {
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-section {
+        padding: 30px 5%;
+    }
+
+    .checkout-form-card,
+    .checkout-summary {
+        padding: 20px;
+    }
+}

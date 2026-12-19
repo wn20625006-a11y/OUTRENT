@@ -1,0 +1,246 @@
+
+/* HERO KATALOG */
+.catalog-hero {
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+
+    background:
+    linear-gradient(
+        rgba(25, 55, 35, .75),
+        rgba(25, 55, 35, .75)
+    ),
+    url("https://images.unsplash.com/photo-1478131143081-80f7f84ca84d")
+    center/cover;
+
+    color: white;
+}
+
+.catalog-hero h1 {
+    font-size: 42px;
+    max-width: 650px;
+    margin: 15px 0;
+}
+
+.catalog-hero p {
+    line-height: 1.7;
+}
+
+.section-label {
+    color: #94704b;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+/* SECTION */
+.catalog-section {
+    padding: 60px 8%;
+}
+
+.catalog-heading {
+    margin-bottom: 30px;
+}
+
+.catalog-heading h2 {
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.catalog-heading p {
+    color: #777;
+}
+
+/* FILTER */
+.filter-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.search-box input,
+.filter-container select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd4c5;
+    border-radius: 7px;
+    background: white;
+    font-size: 14px;
+    outline-color: #456d4c;
+}
+
+/* INFO */
+.product-info {
+    margin-bottom: 20px;
+    color: #777;
+    font-size: 14px;
+}
+
+/* GRID */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+/* PRODUCT CARD */
+.product-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #eee8dd;
+    transition: .3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.09);
+}
+
+.product-image {
+    height: 190px;
+    overflow: hidden;
+    position: relative;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .3s;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.05);
+}
+
+.category-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #e9dfc9;
+    color: #57442d;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+/* PRODUCT DETAIL */
+.product-content {
+    padding: 17px;
+}
+
+.product-content h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    min-height: 38px;
+}
+
+.product-description {
+    color: #777;
+    font-size: 13px;
+    min-height: 35px;
+    line-height: 1.5;
+}
+
+.product-stock {
+    font-size: 12px;
+    color: #537b50;
+    margin-top: 12px;
+}
+
+.product-price {
+    color: #285a39;
+    font-size: 19px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.product-price span {
+    font-size: 12px;
+    font-weight: normal;
+    color: #888;
+}
+
+/* BUTTON */
+.btn-rent {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: #285a39;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.btn-rent:hover {
+    background: #183d27;
+}
+
+.btn-rent:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+/* EMPTY STATE */
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 50px;
+    text-align: center;
+    color: #777;
+}
+
+/* TOAST */
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #285a39;
+    color: white;
+    padding: 15px 22px;
+    border-radius: 8px;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+    z-index: 1000;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filter-container {
+        grid-template-columns: 1fr;
+    }
+
+    .catalog-hero h1 {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .catalog-section {
+        padding: 40px 5%;
+    }
+}

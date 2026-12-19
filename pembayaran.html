@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pembayaran | OUTRENT</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pembayaran.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                OUTRENT<span>.</span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="katalog.html">Produk</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="payment-header">
+        <h1>Pembayaran Penyewaan</h1>
+        <p>Pilih metode pembayaran untuk menyelesaikan pesanan.</p>
+    </section>
+
+    <main class="payment-section">
+
+        <div class="payment-card">
+
+            <h2>Metode Pembayaran</h2>
+
+            <form id="payment-form">
+
+                <label class="payment-option">
+                    <input
+                        type="radio"
+                        name="payment-method"
+                        value="Transfer Bank"
+                        required
+                    >
+
+                    <div>
+                        <strong>Transfer Bank</strong>
+                        <p>Simulasi pembayaran melalui bank.</p>
+                    </div>
+                </label>
+
+                <label class="payment-option">
+                    <input
+                        type="radio"
+                        name="payment-method"
+                        value="E-Wallet"
+                    >
+
+                    <div>
+                        <strong>E-Wallet</strong>
+                        <p>Simulasi pembayaran dompet digital.</p>
+                    </div>
+                </label>
+
+                <label class="payment-option">
+                    <input
+                        type="radio"
+                        name="payment-method"
+                        value="QRIS"
+                    >
+
+                    <div>
+                        <strong>QRIS</strong>
+                        <p>Simulasi pembayaran menggunakan QRIS.</p>
+                    </div>
+                </label>
+
+                <div class="payment-total">
+                    <span>Total Pembayaran</span>
+                    <h2 id="payment-total">Rp0</h2>
+                </div>
+
+                <p class="demo-notice">
+                    Ini merupakan simulasi pembayaran untuk
+                    keperluan demonstrasi proyek akademik.
+                    Tidak ada transaksi uang sungguhan.
+                </p>
+
+                <button type="submit" class="btn-pay">
+                    Konfirmasi Pembayaran Simulasi
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 OUTRENT. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/pembayaran.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Katalog Produk | OUTRENT</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/katalog.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                OUTRENT<span>.</span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="katalog.html" class="active">Produk</a></li>
+                <li><a href="index.html#tentang">Tentang Kami</a></li>
+            </ul>
+
+            <a href="keranjang.html" class="cart-button">
+                Keranjang <span id="cart-count">0</span>
+            </a>
+
+        </nav>
+    </header>
+
+    <!-- HERO KATALOG -->
+    <section class="catalog-hero">
+
+        <div>
+            <span class="hero-label">OUTDOOR EQUIPMENT RENTAL</span>
+
+            <h1>Temukan Perlengkapan Petualanganmu</h1>
+
+            <p>
+                Sewa perlengkapan outdoor berkualitas
+                untuk perjalanan yang lebih menyenangkan.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- KATALOG -->
+    <main class="catalog-section">
+
+        <div class="catalog-heading">
+            <div>
+                <span class="section-label">OUR COLLECTION</span>
+                <h2>Katalog Peralatan Outdoor</h2>
+                <p>Pilih perlengkapan terbaik untuk petualanganmu.</p>
+            </div>
+        </div>
+
+        <!-- SEARCH DAN FILTER -->
+        <div class="filter-container">
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Cari perlengkapan outdoor..."
+                >
+            </div>
+
+            <select id="categoryFilter">
+                <option value="Semua">Semua Kategori</option>
+                <option value="Tenda">Tenda</option>
+                <option value="Carrier">Carrier</option>
+                <option value="Sleeping Bag">Sleeping Bag</option>
+                <option value="Peralatan Masak">Peralatan Masak</option>
+                <option value="Matras">Matras</option>
+                <option value="Aksesoris">Aksesoris</option>
+            </select>
+
+            <select id="sortFilter">
+                <option value="default">Urutkan Produk</option>
+                <option value="low">Harga Terendah</option>
+                <option value="high">Harga Tertinggi</option>
+                <option value="name">Nama A-Z</option>
+            </select>
+
+        </div>
+
+        <!-- JUMLAH PRODUK -->
+        <div class="product-info">
+            <p id="product-count">Menampilkan produk...</p>
+        </div>
+
+        <!-- PRODUCT GRID -->
+        <div class="product-grid" id="product-container">
+
+        </div>
+
+    </main>
+
+    <!-- NOTIFIKASI -->
+    <div id="toast" class="toast">
+        Produk berhasil ditambahkan!
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 OUTRENT. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/katalog.js"></script>
+
+</body>
+</html>

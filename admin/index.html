@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | OUTRENT</title>
+
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+
+    <div class="admin-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                OUTRENT<span>.</span>
+                <small>ADMIN PANEL</small>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <p class="menu-label">MENU UTAMA</p>
+
+                <a href="index.html" class="menu-item active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="produk.html" class="menu-item">
+                    <span>▣</span> Manajemen Produk
+                </a>
+
+                <a href="stok.html" class="menu-item">
+                    <span>▤</span> Manajemen Stok
+                </a>
+
+                <a href="transaksi.html" class="menu-item">
+                    <span>▧</span> Transaksi
+                </a>
+
+                <a href="laporan.html" class="menu-item">
+                    <span>▥</span> Laporan
+                </a>
+
+                <p class="menu-label">LAINNYA</p>
+
+                <a href="../index.html" class="menu-item">
+                    <span>⌂</span> Website Pelanggan
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>OUTRENT © 2026</p>
+                <small>Outdoor Rental System</small>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Selamat datang di panel admin OUTRENT.</p>
+                </div>
+
+                <div class="admin-profile">
+                    <div class="profile-icon">A</div>
+
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>Admin</small>
+                    </div>
+                </div>
+
+            </header>
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon green">▣</div>
+                    <p>Total Produk</p>
+                    <h2 id="total-products">0</h2>
+                    <small>Jenis perlengkapan</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon brown">▧</div>
+                    <p>Total Transaksi</p>
+                    <h2 id="total-orders">0</h2>
+                    <small>Seluruh pesanan</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <p>Menunggu Pengambilan</p>
+                    <h2 id="pending-orders">0</h2>
+                    <small>Pesanan belum diambil</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">Rp</div>
+                    <p>Total Pendapatan</p>
+                    <h2 id="total-revenue">Rp0</h2>
+                    <small>Pembayaran simulasi berhasil</small>
+                </div>
+
+            </section>
+
+            <!-- CHART -->
+            <section class="dashboard-card chart-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Grafik Pendapatan</h2>
+                        <p>Ringkasan pendapatan bulanan tahun ini.</p>
+                    </div>
+
+                    <span id="chart-year"></span>
+                </div>
+
+                <div id="revenue-chart" class="revenue-chart">
+                </div>
+
+            </section>
+
+            <!-- TRANSACTIONS -->
+            <section class="dashboard-card">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Transaksi Terbaru</h2>
+                        <p>Daftar pesanan pelanggan terbaru.</p>
+                    </div>
+
+                    <a href="transaksi.html" class="view-all">
+                        Lihat Semua
+                    </a>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Nomor Transaksi</th>
+                                <th>Pelanggan</th>
+                                <th>Tanggal Sewa</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transaction-table">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div id="empty-transactions" class="empty-message">
+                    Belum ada transaksi.
+                </div>
+
+            </section>
+
+            <!-- PRODUCT STOCK -->
+            <section class="dashboard-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Informasi Persediaan</h2>
+                        <p>Ringkasan stok perlengkapan outdoor.</p>
+                    </div>
+
+                    <a href="stok.html" class="view-all">
+                        Kelola Stok
+                    </a>
+                </div>
+
+                <div class="stock-overview" id="stock-overview">
+                </div>
+
+            </section>
+
+            <footer class="admin-footer">
+                © 2026 OUTRENT. All Rights Reserved.
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="../js/products.js"></script>
+    <script src="../js/admin.js"></script>
+
+</body>
+</html>

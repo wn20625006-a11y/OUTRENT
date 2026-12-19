@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bukti Penyewaan | OUTRENT</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pembayaran.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                OUTRENT<span>.</span>
+            </a>
+        </nav>
+    </header>
+
+    <main class="receipt-section">
+
+        <div class="receipt-card">
+
+            <div class="receipt-success">
+                <div class="success-icon">✓</div>
+
+                <h1>Pembayaran Berhasil!</h1>
+
+                <p>
+                    Simulasi pembayaran penyewaan
+                    berhasil diselesaikan.
+                </p>
+            </div>
+
+            <div class="receipt-details">
+
+                <h2>Bukti Penyewaan</h2>
+
+                <p>
+                    Nomor Transaksi:
+                    <strong id="receipt-id"></strong>
+                </p>
+
+                <p>
+                    Nama Penyewa:
+                    <strong id="receipt-name"></strong>
+                </p>
+
+                <p>
+                    Email:
+                    <strong id="receipt-email"></strong>
+                </p>
+
+                <p>
+                    Metode Pembayaran:
+                    <strong id="receipt-method"></strong>
+                </p>
+
+                <p>
+                    Status Pembayaran:
+                    <strong id="receipt-status"></strong>
+                </p>
+
+                <p>
+                    Tanggal Sewa:
+                    <strong id="receipt-start"></strong>
+                </p>
+
+                <p>
+                    Tanggal Pengembalian:
+                    <strong id="receipt-end"></strong>
+                </p>
+
+                <div class="receipt-products">
+                    <h3>Produk yang Disewa</h3>
+                    <div id="receipt-items"></div>
+                </div>
+
+                <div class="receipt-total">
+                    <span>Total Pembayaran</span>
+                    <h2 id="receipt-total"></h2>
+                </div>
+
+                <p class="demo-notice">
+                    Bukti ini merupakan bukti transaksi simulasi
+                    untuk keperluan demonstrasi OUTRENT.
+                </p>
+
+            </div>
+
+            <div class="receipt-actions">
+
+                <button onclick="window.print()">
+                    Cetak Bukti Penyewaan
+                </button>
+
+                <a href="index.html">
+                    Kembali ke Beranda
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="js/bukti-pesanan.js"></script>
+
+</body>
+</html>

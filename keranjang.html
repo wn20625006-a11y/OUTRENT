@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Keranjang Penyewaan | OUTRENT</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/keranjang.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                OUTRENT<span>.</span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="katalog.html">Produk</a></li>
+                <li><a href="index.html#tentang">Tentang Kami</a></li>
+            </ul>
+
+            <a href="keranjang.html" class="cart-button">
+                Keranjang <span id="cart-count">0</span>
+            </a>
+
+        </nav>
+    </header>
+
+    <!-- HEADER KERANJANG -->
+    <section class="cart-header">
+        <h1>Keranjang Penyewaan</h1>
+        <p>Periksa perlengkapan yang ingin kamu sewa.</p>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="cart-section">
+
+        <div class="cart-layout">
+
+            <!-- DAFTAR PRODUK -->
+            <div class="cart-products">
+
+                <h2>Daftar Produk</h2>
+
+                <div id="cart-items"></div>
+
+                <a href="katalog.html" class="continue-shopping">
+                    ← Lanjut Belanja
+                </a>
+
+            </div>
+
+            <!-- RINGKASAN -->
+            <aside class="cart-summary">
+
+                <h2>Ringkasan Penyewaan</h2>
+
+                <div class="date-group">
+
+                    <label for="start-date">
+                        Tanggal Mulai Sewa
+                    </label>
+
+                    <input
+                        type="date"
+                        id="start-date"
+                    >
+
+                </div>
+
+                <div class="date-group">
+
+                    <label for="end-date">
+                        Tanggal Pengembalian
+                    </label>
+
+                    <input
+                        type="date"
+                        id="end-date"
+                    >
+
+                </div>
+
+                <div class="summary-row">
+                    <span>Durasi Sewa</span>
+                    <strong id="rental-days">0 Hari</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Total Produk</span>
+                    <strong id="total-products">0</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong id="subtotal">Rp0</strong>
+                </div>
+
+                <div class="summary-total">
+                    <span>Total Pembayaran</span>
+                    <h2 id="grand-total">Rp0</h2>
+                </div>
+
+                <button
+                    id="checkout-button"
+                    class="checkout-button"
+                    onclick="goToCheckout()"
+                >
+                    Lanjut ke Checkout
+                </button>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 OUTRENT. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/products.js"></script>
+<script src="js/keranjang.js"></script>
+
+</body>
+</html>
