@@ -1,4 +1,13 @@
 
+// ========================================
+// OUTRENT - SISTEM KATALOG PRODUK
+// ========================================
+
+
+// ========================================
+// MENGAMBIL ELEMEN HTML
+// ========================================
+
 const productContainer =
     document.getElementById("product-container");
 
@@ -14,102 +23,233 @@ const sortFilter =
 const productCount =
     document.getElementById("product-count");
 
-// Format rupiah
+const cartCount =
+    document.getElementById("cart-count");
+
+
+// ========================================
+// FORMAT RUPIAH
+// ========================================
+
 function formatRupiah(number) {
+
     return new Intl.NumberFormat("id-ID", {
         style: "currency",
         currency: "IDR",
         maximumFractionDigits: 0
-    }).format(number);
+    }).format(Number(number) || 0);
+
 }
 
-// Mengambil keranjang dari LocalStorage
+
+// ========================================
+// MEMUAT DATA PRODUK TERBARU
+// ========================================
+
+function refreshProducts() {
+
+    products = getProducts();
+
+}
+
+
+// ========================================
+// MENGAMBIL DATA KERANJANG
+// ========================================
+
 function getCart() {
-    return JSON.parse(
-        localStorage.getItem("outrent_cart") || "[]"
-    );
+
+    try {
+
+        const cart = JSON.parse(
+            localStorage.getItem("outrent_cart") || "[]"
+        );
+
+        return Array.isArray(cart) ? cart : [];
+
+    } catch (error) {
+
+        console.error("Gagal membaca keranjang:", error);
+
+        return [];
+
+    }
+
 }
 
-// Memperbarui jumlah keranjang
+
+// ========================================
+// MEMPERBARUI JUMLAH KERANJANG
+// ========================================
+
 function updateCartCount() {
+
     const cart = getCart();
 
     const total = cart.reduce(
-        (sum, item) => sum + item.quantity,
+        (sum, item) => sum + Number(item.quantity || 0),
         0
     );
 
-    document.getElementById("cart-count").textContent = total;
+    if (cartCount) {
+
+        cartCount.textContent = total;
+
+    }
+
 }
 
-// Menampilkan produk
+
+// ========================================
+// MENAMPILKAN PRODUK
+// ========================================
+
 function displayProducts(data) {
+
+    if (!productContainer) return;
 
     productContainer.innerHTML = "";
 
-    productCount.textContent =
-        `Menampilkan ${data.length} produk`;
+    if (productCount) {
 
-    if (data.length === 0) {
-        productContainer.innerHTML = `
-            <div class="empty-state">
-                <h3>Produk tidak ditemukan</h3>
-                <p>Coba gunakan kata kunci lainnya.</p>
-            </div>
-        `;
-        return;
+        productCount.textContent =
+            `Menampilkan ${data.length} produk`;
+
     }
 
+    // Jika produk kosong
+    if (data.length === 0) {
+
+        const emptyState = document.createElement("div");
+
+        emptyState.className = "empty-state";
+
+        emptyState.innerHTML = `
+            <h3>Produk tidak ditemukan</h3>
+            <p>Coba gunakan kata kunci lainnya.</p>
+        `;
+
+        productContainer.appendChild(emptyState);
+
+        return;
+
+    }
+
+
+    // Membuat kartu produk
     data.forEach(product => {
 
         const card = document.createElement("div");
 
         card.className = "product-card";
 
-        card.innerHTML = `
-            <div class="product-image">
 
-                <img
-                    src="${product.image}"
-                    alt="${product.name}"
-                    onerror="this.src='https://placehold.co/600x400/e9dfc9/285a39?text=OUTRENT'"
-                >
+        // Area gambar
+        const imageWrapper = document.createElement("div");
 
-                <span class="category-badge">
-                    ${product.category}
-                </span>
+        imageWrapper.className = "product-image";
 
-            </div>
 
-            <div class="product-content">
+        const image = document.createElement("img");
 
-                <h3>${product.name}</h3>
+        image.src = product.image ||
+            "https://placehold.co/600x400/e9dfc9/285a39?text=OUTRENT";
 
-                <p class="product-description">
-                    ${product.description}
-                </p>
+        image.alt = product.name;
 
-                <p class="product-stock">
-                    Stok tersedia: ${product.stock}
-                </p>
+        image.onerror = function() {
 
-                <div class="product-price">
-                    ${formatRupiah(product.price)}
-                    <span>/ hari</span>
-                </div>
+            this.onerror = null;
 
-                <button
-                    class="btn-rent"
-                    data-product-id="${product.id}"
-                    ${product.stock <= 0 ? "disabled" : ""}
-                >
-                    ${product.stock <= 0
-                        ? "Stok Habis"
-                        : "Tambah ke Keranjang"}
-                </button>
+            this.src =
+                "https://placehold.co/600x400/e9dfc9/285a39?text=OUTRENT";
 
-            </div>
-        `;
+        };
+
+
+        const categoryBadge = document.createElement("span");
+
+        categoryBadge.className = "category-badge";
+
+        categoryBadge.textContent = product.category;
+
+
+        imageWrapper.append(image, categoryBadge);
+
+
+        // Area informasi produk
+        const content = document.createElement("div");
+
+        content.className = "product-content";
+
+
+        const name = document.createElement("h3");
+
+        name.textContent = product.name;
+
+
+        const description = document.createElement("p");
+
+        description.className = "product-description";
+
+        description.textContent = product.description || "";
+
+
+        const stock = document.createElement("p");
+
+        stock.className = "product-stock";
+
+        stock.textContent =
+            `Stok tersedia: ${product.stock}`;
+
+
+        const price = document.createElement("div");
+
+        price.className = "product-price";
+
+        price.textContent = formatRupiah(product.price);
+
+
+        const priceUnit = document.createElement("span");
+
+        priceUnit.textContent = " / hari";
+
+        price.appendChild(priceUnit);
+
+
+        // Tombol keranjang
+        const button = document.createElement("button");
+
+        button.className = "btn-rent";
+
+        button.dataset.productId = product.id;
+
+        button.type = "button";
+
+
+        if (Number(product.stock) <= 0) {
+
+            button.textContent = "Stok Habis";
+
+            button.disabled = true;
+
+        } else {
+
+            button.textContent = "Tambah ke Keranjang";
+
+        }
+
+
+        // Gabungkan elemen
+        content.append(
+            name,
+            description,
+            stock,
+            price,
+            button
+        );
+
+        card.append(imageWrapper, content);
 
         productContainer.appendChild(card);
 
@@ -117,24 +257,36 @@ function displayProducts(data) {
 
 }
 
-// Filter dan pencarian
+
+// ========================================
+// PENCARIAN DAN FILTER PRODUK
+// ========================================
+
 function filterProducts() {
 
-    const keyword =
-        searchInput.value.toLowerCase();
+    refreshProducts();
 
-    const category =
-        categoryFilter.value;
+    const keyword = searchInput
+        ? searchInput.value.toLowerCase().trim()
+        : "";
 
-    const sort =
-        sortFilter.value;
+    const category = categoryFilter
+        ? categoryFilter.value
+        : "";
 
+    const sort = sortFilter
+        ? sortFilter.value
+        : "";
+
+
+    // Filter berdasarkan nama dan kategori
     let filtered = products.filter(product => {
 
         const matchesName =
             product.name.toLowerCase().includes(keyword);
 
         const matchesCategory =
+            category === "" ||
             category === "Semua" ||
             product.category === category;
 
@@ -142,58 +294,120 @@ function filterProducts() {
 
     });
 
+
+    // Urutkan harga termurah
     if (sort === "low") {
-        filtered.sort((a, b) => a.price - b.price);
-    }
 
-    if (sort === "high") {
-        filtered.sort((a, b) => b.price - a.price);
-    }
-
-    if (sort === "name") {
-        filtered.sort((a, b) =>
-            a.name.localeCompare(b.name)
+        filtered.sort(
+            (a, b) => a.price - b.price
         );
+
     }
+
+
+    // Urutkan harga termahal
+    if (sort === "high") {
+
+        filtered.sort(
+            (a, b) => b.price - a.price
+        );
+
+    }
+
+
+    // Urutkan berdasarkan nama
+    if (sort === "name") {
+
+        filtered.sort(
+            (a, b) => a.name.localeCompare(b.name)
+        );
+
+    }
+
 
     displayProducts(filtered);
+
 }
 
-// Notifikasi
+
+// ========================================
+// NOTIFIKASI
+// ========================================
+
 function showToast(message) {
 
     const toast = document.getElementById("toast");
+
+    if (!toast) {
+
+        alert(message);
+
+        return;
+
+    }
 
     toast.textContent = message;
 
     toast.classList.add("show");
 
+
     setTimeout(() => {
+
         toast.classList.remove("show");
+
     }, 2500);
 
 }
 
-// Menambahkan produk ke keranjang
+
+// ========================================
+// MENAMBAHKAN PRODUK KE KERANJANG
+// ========================================
+
 function addToCart(productId) {
 
+    // Ambil data produk terbaru
+    refreshProducts();
+
     const product = products.find(
-        item => item.id === productId
+        item => Number(item.id) === Number(productId)
     );
 
-    if (!product || product.stock <= 0) return;
+
+    if (!product) {
+
+        showToast("Produk tidak ditemukan!");
+
+        return;
+
+    }
+
+
+    if (Number(product.stock) <= 0) {
+
+        showToast("Stok produk habis!");
+
+        return;
+
+    }
+
 
     let cart = getCart();
 
+
     const existingItem = cart.find(
-        item => item.id === productId
+        item => Number(item.id) === Number(productId)
     );
+
 
     if (existingItem) {
 
         if (existingItem.quantity >= product.stock) {
+
             showToast("Jumlah melebihi stok tersedia!");
+
             return;
+
         }
 
         existingItem.quantity++;
@@ -201,19 +415,28 @@ function addToCart(productId) {
     } else {
 
         cart.push({
+
             id: product.id,
+
             name: product.name,
+
             price: product.price,
+
             image: product.image,
+
             quantity: 1
+
         });
 
     }
 
+
+    // Simpan keranjang
     localStorage.setItem(
         "outrent_cart",
         JSON.stringify(cart)
     );
+
 
     updateCartCount();
 
@@ -221,27 +444,90 @@ function addToCart(productId) {
 
 }
 
-// Event tombol produk
-productContainer.addEventListener("click", function(event) {
 
-    const button = event.target.closest("[data-product-id]");
+// ========================================
+// EVENT TOMBOL TAMBAH KERANJANG
+// ========================================
 
-    if (!button) return;
+if (productContainer) {
 
-    const productId = Number(button.dataset.productId);
+    productContainer.addEventListener("click", function(event) {
 
-    addToCart(productId);
+        const button = event.target.closest("[data-product-id]");
+
+        if (!button || button.disabled) return;
+
+        const productId = Number(button.dataset.productId);
+
+        addToCart(productId);
+
+    });
+
+}
+
+
+// ========================================
+// EVENT PENCARIAN
+// ========================================
+
+if (searchInput) {
+
+    searchInput.addEventListener(
+        "input",
+        filterProducts
+    );
+
+}
+
+
+// ========================================
+// EVENT FILTER KATEGORI
+// ========================================
+
+if (categoryFilter) {
+
+    categoryFilter.addEventListener(
+        "change",
+        filterProducts
+    );
+
+}
+
+
+// ========================================
+// EVENT PENGURUTAN
+// ========================================
+
+if (sortFilter) {
+
+    sortFilter.addEventListener(
+        "change",
+        filterProducts
+    );
+
+}
+
+
+// ========================================
+// MEMPERBARUI KATALOG SAAT KEMBALI
+// KE TAB BROWSER
+// ========================================
+
+window.addEventListener("focus", function() {
+
+    filterProducts();
+
+    updateCartCount();
 
 });
 
-// Event filter
-searchInput.addEventListener("input", filterProducts);
 
-categoryFilter.addEventListener("change", filterProducts);
+// ========================================
+// MENJALANKAN KATALOG
+// ========================================
 
-sortFilter.addEventListener("change", filterProducts);
+refreshProducts();
 
-// Jalankan saat halaman dibuka
 displayProducts(products);
 
 updateCartCount();

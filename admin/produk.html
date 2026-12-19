@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manajemen Produk | OUTRENT</title>
+
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/produk-admin.css">
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            OUTRENT<span>.</span>
+            <small>ADMIN PANEL</small>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <p class="menu-label">MENU UTAMA</p>
+
+            <a href="index.html" class="menu-item">
+                ▦ Dashboard
+            </a>
+
+            <a href="produk.html" class="menu-item active">
+                ▣ Manajemen Produk
+            </a>
+
+            <a href="stok.html" class="menu-item">
+                ▤ Manajemen Stok
+            </a>
+
+            <a href="transaksi.html" class="menu-item">
+                ▧ Transaksi
+            </a>
+
+            <a href="laporan.html" class="menu-item">
+                ▥ Laporan
+            </a>
+
+            <a href="../index.html" class="menu-item">
+                ⌂ Website Pelanggan
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>OUTRENT © 2026</p>
+            <small>Outdoor Rental System</small>
+        </div>
+
+    </aside>
+
+
+    <!-- KONTEN UTAMA -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Manajemen Produk</h1>
+                <p>Kelola perlengkapan outdoor OUTRENT.</p>
+            </div>
+
+        </header>
+
+
+        <!-- STATISTIK PRODUK -->
+
+        <section class="product-stats">
+
+            <div class="product-stat-card">
+
+                <p>Total Produk</p>
+
+                <h2 id="product-count">0</h2>
+
+            </div>
+
+            <div class="product-stat-card">
+
+                <p>Total Stok</p>
+
+                <h2 id="stock-count">0</h2>
+
+            </div>
+
+            <div class="product-stat-card">
+
+                <p>Stok Menipis</p>
+
+                <h2 id="low-stock-count">0</h2>
+
+            </div>
+
+        </section>
+
+
+        <!-- DAFTAR PRODUK -->
+
+        <section class="dashboard-card">
+
+            <div class="product-toolbar">
+
+                <div>
+                    <h2>Daftar Produk</h2>
+                    <p>Kelola semua produk penyewaan.</p>
+                </div>
+
+                <button
+                    id="add-product-btn"
+                    class="add-btn"
+                    type="button">
+
+                    + Tambah Produk
+
+                </button>
+
+            </div>
+
+
+            <!-- PENCARIAN DAN FILTER -->
+
+            <div class="product-filters">
+
+                <input
+                    type="search"
+                    id="search-product"
+                    placeholder="Cari nama produk..."
+                >
+
+                <select id="filter-category">
+
+                    <option value="">Semua Kategori</option>
+
+                    <option value="Tenda">Tenda</option>
+
+                    <option value="Carrier">Carrier</option>
+
+                    <option value="Sleeping Bag">Sleeping Bag</option>
+
+                    <option value="Matras">Matras</option>
+
+                    <option value="Peralatan Masak">
+                        Peralatan Masak
+                    </option>
+
+                    <option value="Aksesoris">Aksesoris</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- TABEL PRODUK -->
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Produk</th>
+                            <th>Kategori</th>
+                            <th>Harga Sewa</th>
+                            <th>Stok</th>
+                            <th>Aksi</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="product-table">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- PESAN PRODUK KOSONG -->
+
+            <div
+                id="empty-products"
+                class="empty-message">
+
+                Belum ada produk.
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- MODAL FORM PRODUK -->
+
+<div
+    id="product-modal"
+    class="product-modal">
+
+    <div class="product-modal-content">
+
+        <div class="modal-header">
+
+            <h2 id="modal-title">
+                Tambah Produk
+            </h2>
+
+            <button
+                id="close-modal"
+                type="button"
+                aria-label="Tutup form">
+
+                &times;
+
+            </button>
+
+        </div>
+
+
+        <!-- FORM PRODUK -->
+
+        <form id="product-form">
+
+            <input
+                type="hidden"
+                id="product-id"
+            >
+
+
+            <!-- NAMA PRODUK -->
+
+            <label for="product-name">
+                Nama Produk
+            </label>
+
+            <input
+                type="text"
+                id="product-name"
+                required
+                placeholder="Contoh: Tenda Camping"
+            >
+
+
+            <!-- KATEGORI -->
+
+            <label for="product-category-input">
+                Kategori Produk
+            </label>
+
+            <select
+                id="product-category-input"
+                required>
+
+                <option value="">
+                    Pilih Kategori
+                </option>
+
+                <option value="Tenda">
+                    Tenda
+                </option>
+
+                <option value="Carrier">
+                    Carrier
+                </option>
+
+                <option value="Sleeping Bag">
+                    Sleeping Bag
+                </option>
+
+                <option value="Matras">
+                    Matras
+                </option>
+
+                <option value="Peralatan Masak">
+                    Peralatan Masak
+                </option>
+
+                <option value="Aksesoris">
+                    Aksesoris
+                </option>
+
+            </select>
+
+
+            <!-- HARGA -->
+
+            <label for="product-price">
+                Harga Sewa per Hari (Rp)
+            </label>
+
+            <input
+                type="number"
+                id="product-price"
+                min="1"
+                required
+                placeholder="Contoh: 50000"
+            >
+
+
+            <!-- STOK -->
+
+            <label for="product-stock">
+                Jumlah Stok
+            </label>
+
+            <input
+                type="number"
+                id="product-stock"
+                min="0"
+                step="1"
+                required
+                placeholder="Contoh: 10"
+            >
+
+
+            <!-- GAMBAR -->
+
+            <label for="product-image">
+                Alamat Gambar Produk
+            </label>
+
+            <input
+                type="text"
+                id="product-image"
+                placeholder="../assets/images/tenda.jpg"
+            >
+
+
+            <!-- DESKRIPSI -->
+
+            <label for="product-description">
+                Deskripsi Produk
+            </label>
+
+            <textarea
+                id="product-description"
+                rows="3"
+                placeholder="Deskripsi perlengkapan outdoor...">
+            </textarea>
+
+
+            <!-- TOMBOL FORM -->
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    id="cancel-product">
+
+                    Batal
+
+                </button>
+
+                <button
+                    type="submit"
+                    class="add-btn">
+
+                    Simpan Produk
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="../js/products.js"></script>
+
+<script src="../js/produk-admin.js"></script>
+
+</body>
+</html>

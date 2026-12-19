@@ -1,5 +1,9 @@
 
-const products = [
+// ========================================
+// DATA AWAL PRODUK OUTRENT
+// ========================================
+
+const defaultProducts = [
     {
         id: 1,
         name: "Tenda Naturehike Cloud Up 3",
@@ -73,3 +77,73 @@ const products = [
         description: "Tongkat pendakian untuk membantu perjalanan."
     }
 ];
+
+// ========================================
+// INISIALISASI LOCAL STORAGE
+// ========================================
+
+function getProducts() {
+
+    const savedProducts = localStorage.getItem("outrent_products");
+
+    if (savedProducts === null) {
+
+        localStorage.setItem(
+            "outrent_products",
+            JSON.stringify(defaultProducts)
+        );
+
+        return defaultProducts;
+
+    }
+
+    try {
+
+        const parsedProducts = JSON.parse(savedProducts);
+
+        return Array.isArray(parsedProducts)
+            ? parsedProducts
+            : defaultProducts;
+
+    } catch (error) {
+
+        console.error("Data produk tidak valid:", error);
+
+        return defaultProducts;
+
+    }
+
+}
+
+// ========================================
+// DATA PRODUK UTAMA
+// ========================================
+
+let products = getProducts();
+
+// ========================================
+// MENYIMPAN PRODUK
+// ========================================
+
+function saveProducts(newProducts) {
+
+    products = newProducts;
+
+    localStorage.setItem(
+        "outrent_products",
+        JSON.stringify(products)
+    );
+
+}
+
+// ========================================
+// MENCARI PRODUK BERDASARKAN ID
+// ========================================
+
+function findProductById(id) {
+
+    return products.find(
+        product => Number(product.id) === Number(id)
+    );
+
+}
